@@ -1,10 +1,15 @@
-const quotes = [
-    "في عينيكِ أرى جمال الكون.",
-    "أنتِ النجمة التي تضيء سمائي.",
-    "كل يوم معكِ هو بداية لحياة جديدة.",
-    "حبكِ هو اللحن الذي يعزفه قلبي.",
-    "وجودكِ بجانبي هو كل ما أتمنى."
-];
+// Load fresh transcript from prompt.txt
+async function loadTranscript() {
+    try {
+        const res = await fetch('prompt.txt', {cache: 'no-store'});
+        const data = await res.text();
+        const lines = data.trim().split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+        const quotes = lines;
+    } catch (err) {
+        console.error('Error loading transcript:', err);
+    }
+}
+loadTranscript();
 
 const quoteButton = document.getElementById('quote-button');
 const quoteDisplay = document.getElementById('quote-display');
@@ -32,6 +37,7 @@ window.onresize = function() {
 }
 
 window.onload = function() {
+    loadTranscript();
     for (var i = 0; i < hearts; i++) {
         var heart = createHeart("auto", "auto");
         heart.className = "heart"; // Add class for styling

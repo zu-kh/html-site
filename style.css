@@ -10,7 +10,7 @@ body {
 }
 
 .glow {
-    text-shadow: 0 0 8px rgba(224, 176, 255, 0.8), 0 0 15px rgba(224, 176, 255, 0.8);
+    text-shadow: 0 0 10px rgba(224, 176, 255, 1.2), 0 0 20px rgba(224, 176, 255, 1.2);
 }
 
 main {
@@ -24,12 +24,12 @@ main {
 }
 
 .content {
-    padding: 50px 20px;
+    padding: 60px 20px;
     background: rgba(255, 255, 255, 0.6);
-    border-radius: 15px;
-    max-width: 600px;
+    border-radius: 16px;
+    max-width: 650px;
     margin: 40px auto;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
     transition: transform 0.3s ease-in-out;
 }
 
